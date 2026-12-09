@@ -129,6 +129,7 @@ Canonical: https://example.com/.well-known/security.txt
     - https://developer.mozilla.org/en-US/observatory — Mozilla Observatory moved here, deepest free header scan
     - https://securityheaders.com still works for one-off scans, but it's Snyk-owned now and its API shut down in April 2026 — don't wire it into CI
     - https://internet.nl for TLS/DNSSEC/IPv6/mail standards, https://webbkoll.5july.net for third-party tracking
+    - https://aguard.lt/en/check is the only one here that requests the files that should never be public (`/.git/`, `/.env`, `*.bak`, SQL dumps, `debug.log`); passive, no signup
 
 ## Care about social ?
 
