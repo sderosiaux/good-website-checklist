@@ -112,6 +112,7 @@ Integrity-Policy: blocked-destinations=(script style), endpoints=(ip-endpoint)
   - **Secrets**: [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit + [trufflehog](https://github.com/trufflesecurity/trufflehog) (verified findings only) in CI + GitHub push protection org-wide as a backstop.
   - **Subdomain takeover**: delete the DNS record *before* deprovisioning the service, never after. Sweep CNAMEs weekly for provider 404 fingerprints, and watch Certificate Transparency logs for certs you didn't ask for. https://cheatsheetseries.owasp.org/cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.html
   - If the domain sends mail: SPF + DKIM + DMARC aligned, and publish MTA-STS (`enforce` after 2+ weeks in `testing`). Google/Yahoo/Microsoft reject non-compliant bulk mail with a permanent 550. Aim for `p=reject`.
+    - Don't jump to `p=reject` blind: start at `p=none` with a `rua=` address and read the aggregate reports until every legitimate sender passes aligned SPF or DKIM, then step through `quarantine`. The reports are XML, so use a parser: self-hosted [parsedmarc](https://github.com/domainaware/parsedmarc) (open source) or hosted [DMARCmetric](https://dmarcmetric.com) (free for 1 domain, no card).
   - Define a security policy in `/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html)) — `Contact` and `Expires` are **required** or the file is invalid
 ```txt
 Contact: mailto:security@example.com
