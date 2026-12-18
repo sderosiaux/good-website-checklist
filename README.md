@@ -382,7 +382,7 @@ Set-Cookie: __Host-embed=…; Path=/; Secure; SameSite=None; Partitioned
 ```
   - Only ship a cookie banner if you actually set non-essential cookies. The real fix is removing the trackers so no banner is needed. If you need one, use a CMP that logs proof of consent — [Klaro](https://klaro.org), [cookieconsent](https://cookieconsent.orestbida.com), Didomi, Axeptio.
   - Third-party cookies are **not** going away in Chrome: Google reversed the deprecation (April 2025), then retired most of Privacy Sandbox (Oct 2025 — Topics, Protected Audience, Attribution Reporting, IP Protection). Safari/Firefox/Brave still block them, so build first-party by default.
-  - Audit what actually fires on your own pages: https://webbkoll.dataskydd.net · https://themarkup.org/blacklight
+  - Audit what actually fires on your own pages: https://webbkoll.5july.net · https://themarkup.org/blacklight · https://cookierocks.com/scan/ (clicks Accept, then Refuse, and lists what still loads after the refusal)
 
 ## Care about legal ?
 
