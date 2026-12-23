@@ -340,6 +340,7 @@ expect(results.violations).toEqual([]);
   - Lint at author time with [eslint-plugin-jsx-a11y](https://github.com/jsx-eslint/eslint-plugin-jsx-a11y) (the `jsx-eslint` org — the old `evcohen` URL points at a stale fork)
   - Crawl whole sites: [Pa11y](https://github.com/pa11y/pa11y) (`pa11y-ci` + sitemap) or [IBM Equal Access](https://github.com/IBMa/equal-access). Per-component: the [Storybook a11y addon](https://storybook.js.org/docs/writing-tests/accessibility-testing).
   - Manual spot checks: [axe DevTools](https://www.deque.com/axe/devtools/) · [WAVE](https://wave.webaim.org/) · [ARC Toolkit](https://www.tpgi.com/arc-platform/arc-toolkit/) · [Accessibility Insights](https://accessibilityinsights.io/)
+  - No-install scan of a live URL: https://siteaccesscheck.com/en runs axe-core in a real browser with no account and returns violations by severity; its paid weekly rescan keeps a dated history you can show as an EAA / BFSG follow-up trail. Same 57% ceiling as any axe-based tool.
   - Manual passes no tool replaces
     - unplug the mouse and Tab through every flow: visible focus everywhere, logical order, no traps, modals return focus to the trigger
     - screen readers weighted by real usage ([WebAIM Survey #10](https://webaim.org/projects/screenreadersurvey10/)): JAWS + Chrome (40.5% primary), NVDA + Chrome/Firefox (37.7% primary, free), VoiceOver (9.7% desktop but 70.6% on mobile)
