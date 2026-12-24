@@ -209,6 +209,7 @@ curl "https://api.indexnow.org/indexnow?url=https://example.com/page&key=<32-128
 ```
   - Validate both ways: [validator.schema.org](https://validator.schema.org/) for spec conformance, [Rich Results Test](https://search.google.com/test/rich-results) for what Google will actually render. Markup that doesn't match the page is a manual-action trigger.
   - Register the site in [Search Console](https://search.google.com/search-console) **and** [Bing Webmaster Tools](https://www.bing.com/webmasters) — Bing is the upstream index for several AI assistants, and it's free reach most people skip.
+  - After an update, compare **Last crawl** in [URL Inspection](https://support.google.com/webmasters/answer/9012289?hl=en) with the time the change went live, in the same time zone. An older crawl leaves the update unverified.
   - Core Web Vitals are a real but weak ranking input, a tiebreaker rather than a lever — thresholds and tooling in [Care about performance ?](#care-about-performance-).
   - Google renders JS, but on a delayed second pass, and most AI crawlers **don't render at all**. SSR/SSG or prerender anything you want cited. https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
   - Internal linking is now the primary discovery path. Every page reachable in ≤3 clicks from home, with real `<a href>` — not `onclick` routers.
