@@ -270,6 +270,7 @@ Allow: /
 ^.*(chatgpt\.com|chat\.openai\.com|perplexity\.ai|claude\.ai|
 gemini\.google\.com|copilot\.microsoft\.com|deepseek\.com|grok\.com).*$
 ```
+  - Check which AI answers link to you, not just the clicks they send: ask the assistants your visitors' questions and note the URLs they cite. [Geordy](https://geordy.ai) repeats this for you (free plan: two questions in Google AI Mode, about once a month), keeps a clean, current copy of each page for AI tools, and shows which AI crawlers fetch those copies.
   - Watch the bots in your server logs, and verify identity by IP — vendors publish JSON ranges ([openai.com/searchbot.json](https://openai.com/searchbot.json), [perplexity.ai/perplexitybot.json](https://www.perplexity.ai/perplexitybot.json), [Cloudflare verified bots](https://developers.cloudflare.com/bots/concepts/bot/verified-bots/)). Anthropic publishes none, fall back to reverse DNS.
 ```bash
 awk '{print $1, $12}' access.log | grep -Ei 'GPTBot|OAI-SearchBot|ChatGPT-User|ClaudeBot|Claude-User|PerplexityBot|Bytespider|meta-externalagent|CCBot' | sort | uniq -c | sort -rn
