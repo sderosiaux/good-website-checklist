@@ -191,6 +191,7 @@ curl "https://api.indexnow.org/indexnow?url=https://example.com/page&key=<32-128
 ```html
 <link rel="canonical" href="https://example.com/article" />
 ```
+  - Once live, check the homepage for what the test site left behind: a `noindex`, a canonical or `og:url` still on the preview domain, links to `localhost`. This [launch checklist](https://finderlaunch.com/tools/website-launch-checklist) looks for all three on one page, no signup.
   - `hreflang` must be reciprocal and include `x-default`. A missing return link voids the whole cluster.
 ```html
 <link rel="alternate" hreflang="en-us" href="https://example.com/us/" />
